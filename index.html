@@ -201,6 +201,10 @@ const LINKS = {
   fiverr: "https://www.fiverr.com/nehalahmedprof",
   github: "https://github.com/Tukhor-glitch",
   medium: "https://medium.com/@Tukhor",
+  tinyplayig: "https://www.instagram.com/tinyplay_studio",
+  misterfive: "https://mister-five-minutes.vercel.app",
+  mitu: "https://mitus-birthday-run.vercel.app/?play=1",
+  shakrain: "https://shakrain-sky-battle.vercel.app/?play=1",
   futureflow: "https://futureflowacademy.vercel.app",
   lalchata: "https://lal-chata-game.vercel.app",
   tilottoma: "https://tilottoma-game.vercel.app",
@@ -209,6 +213,15 @@ const LINKS = {
 };
 
 const PROJECTS = {
+  misterfive: { title: "মিস্টার পাঁচ মিনিট", img: "mister-five.webp", link: LINKS.misterfive,
+    text: "A Bangla chat-story game for Tiny Play. You read a conversation unfold message by message, the way it would on your phone, and every \"I'll be there in five minutes\" means something different.",
+    tags: ["Tiny Play", "Chat story", "Bangla"] },
+  mitu: { title: "Mitu's Birthday Run", img: "mitu-run.webp", link: LINKS.mitu,
+    text: "A rainy-city pixel beat-'em-up for Tiny Play: three levels, one cake, and you have to get there before midnight. Move, punch, kick and jump your way through the streets.",
+    tags: ["Tiny Play", "Pixel art", "Action"] },
+  shakrain: { title: "Shakrain Sky Battle", img: "shakrain.webp", link: LINKS.shakrain,
+    text: "A rooftop kite-fight game set during Shakrain in Old Dhaka. Drag to fly your kite, cross strings to cut rivals and catch floating memories. Built portrait-first for phones.",
+    tags: ["Tiny Play", "Pixel art", "Bangladeshi culture"] },
   khelaghor: { title: "Khelaghor", img: "khelaghor-1.webp", more: ["khelaghor-2.webp"], link: LINKS.khelaghor,
     text: "14 small, working web apps built with Claude Code for Future Flow students, all in Bangla: an expense tracker with charts and CSV export, a Trello-style Kanban board, a Bangla invoice generator that prints to PDF, a weather app, a Markdown notes app and more. Each page explains which skills it shows and how to put it on a CV.",
     tags: ["Claude Code", "JavaScript", "Bangla UI"] },
@@ -263,17 +276,18 @@ const APPS = {
     <div class="tags"><span>Scriptwriting</span><span>Voiceover</span><span>Reels editing</span><span>Motion graphics</span></div>
     <div class="actions"><a class="btn primary" href="https://www.youtube.com/@TUKHORPSYCHOLOGY" target="_blank" rel="noopener">▶ YouTube</a><a class="btn" href="https://www.instagram.com/tukhor.psychology/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.facebook.com/tukhor.psychology" target="_blank" rel="noopener">Facebook</a></div>` },
 
-  tinyplay: { title: "Tiny Play", icon: SVG.pad, w: 660, h: 540, html: () => `
+  tinyplay: { title: "Tiny Play", icon: SVG.pad, w: 760, h: 640, html: () => `
     <p class="kicker">Browser games</p>
     <h2>Tiny Play Studio</h2>
-    <p>Small browser games that open in one tap, no download. Bangla stories, pixel art and simple controls that work on any phone.</p>
-    <div class="grid">${["lalchata", "tilottoma"].map(card).join("")}</div>` },
+    <p>Small browser games that open in one tap, no download. Bangla stories, pixel art and simple controls that work on any phone. We turn people's real memories into games.</p>
+    <div class="grid">${["shakrain", "mitu", "misterfive", "lalchata", "tilottoma"].map(card).join("")}</div>
+    <div class="actions"><a class="btn primary" href="${LINKS.tinyplayig}" target="_blank" rel="noopener">Tiny Play on Instagram ↗</a></div>` },
 
   projects: { title: "Projects", icon: SVG.folder, w: 760, h: 600, html: () => `
     <p class="kicker">Selected work</p>
     <h2>Projects</h2>
     <p class="muted">Click a project to open it.</p>
-    <div class="grid">${["khelaghor", "lily", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
+    <div class="grid">${["khelaghor", "shakrain", "mitu", "misterfive", "lily", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
 
   poetry: { title: "Poetry", icon: SVG.pen, w: 560, h: 420, html: () => `
     <p class="kicker">Poetry · Medium</p>
