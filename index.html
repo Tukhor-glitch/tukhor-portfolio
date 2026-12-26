@@ -641,7 +641,9 @@ function makeWin(id, title, html, w, h) {
   const el = document.createElement("div");
   const vw = innerWidth, vh = innerHeight - 40;
   w = Math.min(w, vw - 20); h = Math.min(h, vh - 20);
-  const x = Math.max(110, (vw - w) / 2 - 160 + cascade * 26), y = Math.max(10, (vh - h) / 2 - 30 + cascade * 22);
+  const iconsRight = innerWidth > 640 ? document.getElementById("icons").getBoundingClientRect().right + 14 : 10;
+  w = Math.min(w, vw - iconsRight - 10);
+  const x = Math.max(iconsRight, (vw - w) / 2 - 160 + cascade * 26), y = Math.max(10, (vh - h) / 2 - 30 + cascade * 22);
   cascade = (cascade + 1) % 6;
   el.className = "win"; el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
   el.innerHTML = `<div class="tb"><span class="t">${title}</span><button title="Minimize">_</button><button title="Maximize">□</button><button class="x" title="Close">✕</button></div><div class="body">${html}</div>`;
