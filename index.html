@@ -149,7 +149,7 @@
   <button id="skip">skip to desktop →</button>
   <div id="hint">pick a door ✎</div>
   <div id="doorLabel"></div>
-  <div id="doorMenu"><button data-door="futureflow">Future Flow</button><button data-door="psych">Tukhor Psychology</button><button data-door="tinyplay">Tiny Play</button><button data-door="projects">Projects</button></div>
+  <div id="doorMenu"><button data-door="futureflow">Future Flow</button><button data-door="psych">Tukhor Psychology</button><button data-door="tinyplay">Tiny Play</button><button data-door="projects">Projects</button><button data-door="poetry">Poetry</button></div>
 </div>
 <div id="fade"></div>
 
@@ -193,12 +193,14 @@ const SVG = {
   pad: `<svg viewBox="0 0 48 48"><path d="M13 15h22c6 0 9 6 10 14 1 6-3 9-6 7l-6-5H15l-6 5c-3 2-7-1-6-7 1-8 4-14 10-14z" fill="#9fe0a5" stroke="#2c6b31" stroke-width="1.6"/><path d="M15 21v8M11 25h8" stroke="#2c6b31" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="22" r="2.2" fill="#2c6b31"/><circle cx="36" cy="27" r="2.2" fill="#2c6b31"/></svg>`,
   case: `<svg viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="25" rx="3" fill="#b9805a" stroke="#5c3418" stroke-width="1.6"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" fill="none" stroke="#5c3418" stroke-width="1.8"/><path d="M5 25h38" stroke="#5c3418" stroke-width="1.6"/><rect x="21" y="22" width="6" height="6" rx="1" fill="#f4c542" stroke="#5c3418" stroke-width="1.4"/></svg>`,
   code: `<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4" fill="#2b2a28" stroke="#111" stroke-width="1.6"/><path d="M4 15h40" stroke="#555" stroke-width="1.6"/><circle cx="9" cy="11.5" r="1.4" fill="#ff6b57"/><circle cx="13.5" cy="11.5" r="1.4" fill="#f4c542"/><circle cx="18" cy="11.5" r="1.4" fill="#5ec34f"/><path d="M17 23l-5 5 5 5M31 23l5 5-5 5M27 21l-6 15" stroke="#9fd0ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  pen: `<svg viewBox="0 0 48 48"><rect x="9" y="6" width="26" height="36" rx="2" fill="#fff6e6" stroke="#7a5a3a" stroke-width="1.6"/><path d="M14 14h16M14 19h16M14 24h11" stroke="#c9a98a" stroke-width="1.4" stroke-linecap="round"/><path d="M38 12l4 4-15 15-5 1 1-5z" fill="#f7a8c4" stroke="#7a3a52" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
   bin: `<svg viewBox="0 0 48 48"><path d="M11 14h26l-2.5 27a3 3 0 0 1-3 2.7H16.5a3 3 0 0 1-3-2.7z" fill="#dfe7ef" stroke="#4d5b69" stroke-width="1.6"/><path d="M8 14h32M19 14v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#4d5b69" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19 20v17M24 20v17M29 20v17" stroke="#8fa0b1" stroke-width="1.5"/></svg>`,
 };
 
 const LINKS = {
   fiverr: "https://www.fiverr.com/nehalahmedprof",
   github: "https://github.com/Tukhor-glitch",
+  medium: "https://medium.com/@Tukhor",
   futureflow: "https://futureflowacademy.vercel.app",
   lalchata: "https://lal-chata-game.vercel.app",
   tilottoma: "https://tilottoma-game.vercel.app",
@@ -272,6 +274,13 @@ const APPS = {
     <h2>Projects</h2>
     <p class="muted">Click a project to open it.</p>
     <div class="grid">${["khelaghor", "lily", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
+
+  poetry: { title: "Poetry", icon: SVG.pen, w: 560, h: 420, html: () => `
+    <p class="kicker">Poetry · Medium</p>
+    <h2>Poems by Tukhor</h2>
+    <blockquote style="margin:18px 0;padding:14px 18px;border-left:4px solid #f7a8c4;background:#fff6fa;font:600 24px/1.4 Caveat,cursive">"Sky is a poetry, cloud is my reflection.<br>I murdered my reflection."</blockquote>
+    <p>When I'm not building with AI, I write. Short, strange English poems about the sky, the self and the people in between.</p>
+    <div class="actions"><a class="btn primary" href="${LINKS.medium}" target="_blank" rel="noopener">Read on Medium ↗</a></div>` },
 
   hire: { title: "Hire Me", icon: SVG.case, w: 600, h: 560, html: () => `
     <p class="kicker">Available for work</p>
@@ -498,7 +507,7 @@ rugTex.wrapT = THREE.RepeatWrapping; rugTex.repeat.set(1, 4);
 const rug = new THREE.Mesh(new THREE.PlaneGeometry(1.4, L - 2.5), BASIC(rugTex)); rug.rotation.x = -Math.PI / 2; rug.position.set(0, .005, -L / 2 + 1.3); scene.add(rug);
 // potted plants
 const potMat = BASIC(plainTex("#e07a52")), leafMat = BASIC(plainTex("#5fae6a"));
-for (const [px, pz] of [[-1.95, -5.9], [1.95, -8.6], [-1.95, -11.6]]) {
+for (const [px, pz] of [[-1.95, -5.9], [1.95, -8.6], [1.95, -12.2]]) {
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(.22, .16, .4, 14), potMat); pot.position.set(px, .2, pz); scene.add(pot);
   for (let k = 0; k < 5; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(.09, .6, 6), leafMat); lf.position.set(px + rnd(-.08, .08), .62, pz + rnd(-.08, .08)); lf.rotation.set(rnd(-.5, .5), 0, rnd(-.5, .5)); scene.add(lf); }
 }
@@ -509,6 +518,7 @@ const DOORS = [
   { id: "psych", label: "TUKHOR PSYCHOLOGY", color: "#c3b1ff", side: 1, z: -4.8 },
   { id: "tinyplay", label: "TINY PLAY", color: "#9fe0a5", side: -1, z: -7.4 },
   { id: "projects", label: "PROJECTS", color: "#9fd0ff", side: 1, z: -9.8 },
+  { id: "poetry", label: "POETRY", color: "#f7a8c4", side: -1, z: -11.2 },
 ];
 // ---- sketch-doodle Tukhor waving at the end of the corridor (line-boil animation) ----
 function blob(c, pts, fill, w = 3.2, wob = 2.2) {
@@ -772,7 +782,7 @@ const wins = {};
 window.__desktopInit = function () {
   if (inited) return; inited = true;
   const icons = document.getElementById("icons");
-  const order = ["about", "futureflow", "psych", "tinyplay", "projects", "hire", "github", "bin"];
+  const order = ["about", "futureflow", "psych", "tinyplay", "projects", "poetry", "hire", "github", "bin"];
   for (const id of order) {
     const a = APPS[id], el = document.createElement("button");
     el.className = "icon"; el.setAttribute("role", "listitem"); el.innerHTML = `<div class="ic">${a.icon}</div>${a.title}`;
@@ -782,7 +792,7 @@ window.__desktopInit = function () {
     icons.appendChild(el);
   }
   const L = document.getElementById("smLeft"), R = document.getElementById("smRight");
-  for (const id of ["futureflow", "psych", "tinyplay", "projects"]) L.appendChild(smItem(id));
+  for (const id of ["futureflow", "psych", "tinyplay", "projects", "poetry"]) L.appendChild(smItem(id));
   for (const id of ["about", "hire", "github", "bin"]) R.appendChild(smItem(id));
   document.getElementById("start").onclick = e => { e.stopPropagation(); const m = document.getElementById("startMenu"); m.style.display = m.style.display === "block" ? "none" : "block"; };
   document.getElementById("desktop").addEventListener("click", () => document.getElementById("startMenu").style.display = "none");
