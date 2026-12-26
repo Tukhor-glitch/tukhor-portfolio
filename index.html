@@ -462,13 +462,75 @@ const DOORS = [
   { id: "tinyplay", label: "TINY PLAY", color: "#9fe0a5", side: -1, z: -7.4 },
   { id: "projects", label: "PROJECTS", color: "#9fd0ff", side: 1, z: -9.8 },
 ];
-// ---- 90s pixel Tukhor waiting at the end of the corridor ----
-const spriteTex = new THREE.TextureLoader().load("tukhor-sprite.png");
-spriteTex.magFilter = THREE.NearestFilter; spriteTex.minFilter = THREE.NearestFilter; spriteTex.colorSpace = THREE.SRGBColorSpace; spriteTex.generateMipmaps = false;
-const me8 = new THREE.Mesh(new THREE.PlaneGeometry(.95, 1.7), BASIC(spriteTex, { transparent: true, alphaTest: .5 }));
-me8.position.set(1.3, .85, -L + 4); scene.add(me8);
-const shadow = new THREE.Mesh(new THREE.CircleGeometry(.38, 20), BASIC(null, { color: "#000", transparent: true, opacity: .12 }));
-shadow.rotation.x = -Math.PI / 2; shadow.scale.y = .35; shadow.position.set(1.3, .01, -L + 4); scene.add(shadow);
+// ---- sketch-doodle Tukhor waving at the end of the corridor (line-boil animation) ----
+function blob(c, pts, fill, w = 3.2, wob = 2.2) {
+  const j = pts.map(([x, y]) => [x + rnd(-wob, wob), y + rnd(-wob, wob)]);
+  c.beginPath(); j.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  ink(c, w); for (let i = 0; i < j.length; i++) { const a = j[i], b = j[(i + 1) % j.length]; line(c, a[0], a[1], b[0], b[1], 1, wob * .6); }
+}
+function oval(c, cx, cy, rx, ry, fill, w = 3.2, n = 22) {
+  const pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+  blob(c, pts, fill, w, 1.6);
+}
+function hatchIn(c, pts, gap, alpha) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  c.save(); c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.clip();
+  hatch(c, Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), gap, alpha); c.restore();
+}
+function limbPts(a, b, r) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy), nx = -dy / L2 * r, ny = dx / L2 * r;
+  return [[a[0] + nx, a[1] + ny], [b[0] + nx * .85, b[1] + ny * .85], [b[0] - nx * .85, b[1] - ny * .85], [a[0] - nx, a[1] - ny]]; }
+function limb(c, a, b, r, fill) { // thick arm/leg from a to b
+  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy), nx = -dy / L2 * r, ny = dx / L2 * r;
+  blob(c, [[a[0] + nx, a[1] + ny], [b[0] + nx * .85, b[1] + ny * .85], [b[0] - nx * .85, b[1] - ny * .85], [a[0] - nx, a[1] - ny]], fill);
+}
+function meTex(frame) {
+  return tex(640, 1000, (c) => {
+    const SK = "#f0c39a", TEE = "#ff9c5b", JEANS = "#8fb3e0", HAIR = "#2b2a28";
+    // speech bubble
+    blob(c, [[10, 12], [232, 8], [236, 92], [200, 94], [222, 128], [160, 95], [12, 96]], "#fffdf7", 3);
+    c.fillStyle = "#2b2a28"; c.font = "700 40px Caveat"; c.textAlign = "center"; c.fillText("hi, I'm Tukhor!", 123, 66, 210);
+    const ox = 60;
+    // legs + shoes
+    limb(c, [ox + 225, 600], [ox + 212, 905], 34, JEANS); limb(c, [ox + 295, 600], [ox + 310, 905], 34, JEANS);
+    hatchIn(c, limbPts([ox + 225, 600], [ox + 212, 905], 34), 14, .2); hatchIn(c, limbPts([ox + 295, 600], [ox + 310, 905], 34), 14, .2);
+    oval(c, ox + 200, 925, 46, 20, "#fffdf7"); oval(c, ox + 322, 925, 46, 20, "#fffdf7");
+    // left arm (down)
+    limb(c, [ox + 165, 390], [ox + 140, 600], 24, SK); oval(c, ox + 138, 615, 24, 26, SK);
+    // right arm (waving) — two poses
+    const hand = frame % 2 ? [ox + 455, 215] : [ox + 478, 238];
+    limb(c, [ox + 345, 390], [ox + 420, 330], 24, TEE);
+    limb(c, [ox + 420, 330], hand, 21, SK);
+    oval(c, hand[0] + 4, hand[1] - 20, 27, 30, SK);
+    ink(c, 2.6); for (let f = -2; f <= 2; f++) line(c, hand[0] + 4 + f * 10, hand[1] - 42, hand[0] + 4 + f * 13, hand[1] - 62 + Math.abs(f) * 6, 1, 1);
+    // motion marks
+    ink(c, 2.4); line(c, hand[0] + 48, hand[1] - 70, hand[0] + 70, hand[1] - 86, 1, 1); line(c, hand[0] + 54, hand[1] - 40, hand[0] + 80, hand[1] - 46, 1, 1);
+    // tee + sleeve
+    blob(c, [[ox + 150, 380], [ox + 205, 352], [ox + 315, 352], [ox + 372, 382], [ox + 352, 470], [ox + 335, 455], [ox + 330, 615], [ox + 190, 615], [ox + 186, 455], [ox + 168, 470]], TEE);
+    hatchIn(c, [[ox + 190, 470], [ox + 330, 470], [ox + 330, 612], [ox + 190, 612]], 16, .15);
+    // neck + head
+    limb(c, [ox + 260, 330], [ox + 260, 360], 22, SK);
+    oval(c, ox + 260, 250, 78, 92, SK, 3.4);
+    // beard (lower face) with hatching
+    blob(c, [[ox + 185, 250], [ox + 200, 305], [ox + 230, 338], [ox + 260, 346], [ox + 290, 338], [ox + 320, 305], [ox + 335, 250], [ox + 310, 290], [ox + 260, 300], [ox + 210, 290]], "#5a4a3e", 2.6);
+    hatchIn(c, [[ox + 185, 250], [ox + 200, 305], [ox + 230, 338], [ox + 260, 346], [ox + 290, 338], [ox + 320, 305], [ox + 335, 250], [ox + 310, 290], [ox + 260, 300], [ox + 210, 290]], 7, .45);
+    ink(c, 3); line(c, ox + 240, 312, ox + 262, 318, 1, 1); line(c, ox + 262, 318, ox + 282, 310, 1, 1); // smile
+    // hair: dark blob + curly scribbles
+    blob(c, [[ox + 178, 245], [ox + 172, 190], [ox + 195, 150], [ox + 240, 130], [ox + 290, 132], [ox + 330, 155], [ox + 348, 200], [ox + 342, 245], [ox + 320, 200], [ox + 260, 188], [ox + 205, 200]], HAIR, 3);
+    ink(c, 3, "#1a1918");
+    for (let i = 0; i < 26; i++) { const a = Math.PI + i / 25 * Math.PI, cx = ox + 260 + Math.cos(a) * rnd(70, 92), cy = 205 + Math.sin(a) * rnd(62, 88); c.beginPath(); c.arc(cx, cy, rnd(9, 15), 0, Math.PI * 2); c.fillStyle = HAIR; c.fill(); c.stroke(); }
+    // glasses + eyes
+    ink(c, 3.6); oval(c, ox + 228, 250, 26, 21, "rgba(255,255,255,.35)", 3.4, 16); oval(c, ox + 292, 250, 26, 21, "rgba(255,255,255,.35)", 3.4, 16);
+    line(c, ox + 254, 248, ox + 266, 248, 2, .6); line(c, ox + 202, 246, ox + 184, 240, 1, .6); line(c, ox + 318, 246, ox + 336, 240, 1, .6);
+    c.fillStyle = "#2b2a28"; c.beginPath(); c.arc(ox + 230 + rnd(-1, 1), 252, 5, 0, 7); c.arc(ox + 294 + rnd(-1, 1), 252, 5, 0, 7); c.fill();
+    ink(c, 3); line(c, ox + 210, 222, ox + 242, 218, 1, .8); line(c, ox + 278, 218, ox + 310, 222, 1, .8); // brows
+  });
+}
+const meFrames = [0, 1, 2, 3].map(meTex);
+const me8 = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.03), BASIC(meFrames[0], { transparent: true, alphaTest: .05 }));
+me8.position.set(1.15, 1.0, -L + 5.5); scene.add(me8);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(.4, 20), BASIC(null, { color: "#000", transparent: true, opacity: .1 }));
+shadow.rotation.x = -Math.PI / 2; shadow.scale.y = .3; shadow.position.set(1.2, .01, -L + 5.5); scene.add(shadow);
 window.__me8 = me8;
 const doorMeshes = [];
 for (const d of DOORS) {
@@ -602,7 +664,7 @@ function loop() {
   if (document.getElementById("intro").style.display === "none") return;
   requestAnimationFrame(loop);
   if (window.__fan) window.__fan.rotation.y += .09;
-  if (window.__me8) window.__me8.position.y = .85 + (Math.floor(performance.now() / 380) % 2) * .03; // 2-frame 90s bob
+  if (window.__me8) { const f = Math.floor(performance.now() / 160) % 4; if (window.__me8.material.map !== meFrames[f]) { window.__me8.material.map = meFrames[f]; } } // hand-drawn line boil + wave
   if (anim) anim();
   else if (!busy) {
     // gentle idle sway + mouse look
