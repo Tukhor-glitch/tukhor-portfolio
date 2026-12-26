@@ -336,16 +336,32 @@ function tex(w, h, draw) {
 
 function floorTex() {
   const t = tex(1024, 1024, (c, w, h) => {
-    paper(c, w, h, "#efe9dc"); ink(c, 1.6, "#3a3732");
+    const woods = ["#d8b083", "#cfa476", "#e2bf94", "#c99c6c"];
+    for (let x = 0; x < w; x += 128) for (let y = -rnd(0, 200); y < h; ) { const len = rnd(220, 420); wash(c, x, y, 128, len, woods[Math.random() * 4 | 0], .95); shade(c, x, y + len - 14, 128, 14, "rgba(60,35,15,0)", "rgba(60,35,15,.18)"); y += len; }
+    paper(c, w, h, "rgba(0,0,0,0)");
+    ink(c, 1.6, "#5a3e26");
     for (let x = 0; x <= w; x += 128) line(c, x, 0, x, h, 2, 1.2);
-    for (let x = 0; x < w; x += 128) for (let y = rnd(0, 200); y < h; y += rnd(220, 420)) line(c, x, y, x + 128, y, 1, .8);
-    c.globalAlpha = .18; for (let i = 0; i < 900; i++) { const x = rnd(0, w), y = rnd(0, h); line(c, x, y, x + rnd(-2, 2), y + rnd(10, 40), 1, .4); }
+    c.globalAlpha = .22; ink(c, 1.2, "#6b4a2e"); for (let i = 0; i < 900; i++) { const x = rnd(0, w), y = rnd(0, h); line(c, x, y, x + rnd(-2, 2), y + rnd(10, 40), 1, .4); }
+    c.globalAlpha = 1;
   });
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.5, 5); return t;
 }
+function wash(c, x, y, w, h, col, a = .85) { // watercolour fill: base + blotches + darker edge
+  c.save(); c.globalAlpha = a; c.fillStyle = col; c.fillRect(x, y, w, h);
+  for (let i = 0; i < 40; i++) { const r = rnd(30, 120), gx = rnd(x, x + w), gy = rnd(y, y + h); const g = c.createRadialGradient(gx, gy, 0, gx, gy, r);
+    const dark = Math.random() < .5; g.addColorStop(0, dark ? "rgba(60,40,20,.07)" : "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(gx - r, gy - r, r * 2, r * 2); }
+  c.restore();
+}
+function shade(c, x, y, w, h, top, bottom) { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, top); g.addColorStop(1, bottom); c.fillStyle = g; c.fillRect(x, y, w, h); }
 function wallTex(rep = 6) {
   const t = tex(1024, 512, (c, w, h) => {
-    paper(c, w, h); ink(c, 1.4, "#45423c");
+    paper(c, w, h, "#f6ead6");
+    shade(c, 0, 0, w, h * .25, "rgba(120,90,60,.16)", "rgba(120,90,60,0)");          // shade under ceiling
+    wash(c, 0, h * .66, w, h * .34, "#8fc1b1");                                      // sage wainscot
+    shade(c, 0, h * .8, w, h * .2, "rgba(40,50,45,0)", "rgba(40,50,45,.28)");        // floor contact shadow
+    c.fillStyle = "#e07a52"; c.fillRect(0, h * .62, w, h * .04);                     // terracotta rail
+    shade(c, 0, h * .66, w, h * .03, "rgba(0,0,0,.18)", "rgba(0,0,0,0)");
+    ink(c, 1.4, "#45423c");
     line(c, 0, h * .62, w, h * .62, 2); line(c, 0, h * .66, w, h * .66, 1);
     hatch(c, 0, h * .66, w, h * .34, 14, .12);
     for (let x = 0; x < w; x += 256) line(c, x, h * .66, x, h, 1, 1);
@@ -353,14 +369,23 @@ function wallTex(rep = 6) {
   t.wrapS = THREE.RepeatWrapping; t.repeat.set(rep, 1); return t;
 }
 function ceilTex() {
-  const t = tex(512, 512, (c, w, h) => { paper(c, w, h, "#f6f3ec"); ink(c, 1.2, "#55524b"); rect(c, 150, 220, 212, 40, 2); c.globalAlpha = .3; hatch(c, 150, 220, 212, 40, 6, .5); });
+  const t = tex(512, 512, (c, w, h) => {
+    paper(c, w, h, "#f7efe2");
+    const g = c.createRadialGradient(256, 240, 10, 256, 240, 240); g.addColorStop(0, "rgba(255,214,130,.55)"); g.addColorStop(1, "rgba(255,214,130,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#fff8dc"; c.fillRect(150, 220, 212, 40);
+    ink(c, 1.2, "#55524b"); rect(c, 150, 220, 212, 40, 2);
+  });
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 4); return t;
 }
 function doorTex(label, color, filled) {
   return tex(512, 1024, (c, w, h) => {
     c.clearRect(0, 0, w, h);
-    c.fillStyle = filled ? color : "#f6f2ea"; c.fillRect(40, 120, w - 80, h - 140);
-    if (!filled) { ink(c, 1, "#3a3732"); hatch(c, 40, 120, w - 80, h - 140, 18, .16); }
+    c.fillStyle = "#6b4a2e"; c.fillRect(26, 108, w - 52, h - 116);                  // wooden frame
+    c.fillStyle = "#fbf3e4"; c.fillRect(40, 120, w - 80, h - 140);
+    wash(c, 40, 120, w - 80, h - 140, color, filled ? 1 : .7);
+    shade(c, 40, 120, w - 80, h - 140, "rgba(255,255,255,.18)", "rgba(40,30,20,.22)");
+    if (!filled) { ink(c, 1, "#3a3732"); hatch(c, 40, 120, w - 80, h - 140, 18, .12); }
+    if (filled) { c.fillStyle = "rgba(255,240,200,.35)"; c.fillRect(40, 120, w - 80, h - 140); }
     ink(c, 4); rect(c, 40, 120, w - 80, h - 140, 3);
     ink(c, 2.4); rect(c, 90, 190, w - 180, 300, 2); rect(c, 90, 540, w - 180, 380, 2);
     c.fillStyle = "#2b2a28"; c.beginPath(); c.arc(w - 105, 610, 14, 0, 7); c.fill();
@@ -373,12 +398,17 @@ function doorTex(label, color, filled) {
 }
 function backWallTex() {
   return tex(2048, 1024, (c, w, h) => {
-    paper(c, w, h); ink(c, 1.4, "#45423c");
+    paper(c, w, h, "#f8e3cf");
+    const rg = c.createRadialGradient(w / 2, h * .42, 50, w / 2, h * .42, w * .55); rg.addColorStop(0, "rgba(255,200,140,.45)"); rg.addColorStop(1, "rgba(160,110,80,.18)"); c.fillStyle = rg; c.fillRect(0, 0, w, h);
+    wash(c, 0, h * .8, w, h * .2, "#8fc1b1"); c.fillStyle = "#e07a52"; c.fillRect(0, h * .77, w, h * .025);
+    shade(c, 0, h * .9, w, h * .1, "rgba(40,50,45,0)", "rgba(40,50,45,.28)");
+    ink(c, 1.4, "#45423c");
     line(c, 0, h * .78, w, h * .78, 2); hatch(c, 0, h * .8, w, h * .2, 16, .12);
     c.textAlign = "center"; c.textBaseline = "middle";
     c.font = "700 330px Caveat"; c.lineWidth = 7; c.strokeStyle = "#2b2a28";
     for (let i = 0; i < 3; i++) { c.save(); c.translate(rnd(-3, 3), rnd(-3, 3)); c.strokeText("TUKHOR", w / 2, h * .42); c.restore(); }
-    c.globalAlpha = .22; c.fillStyle = "#2b2a28"; c.fillText("TUKHOR", w / 2, h * .42); c.globalAlpha = 1;
+    c.globalAlpha = .9; c.fillStyle = "#ff9c5b"; c.fillText("TUKHOR", w / 2 + 8, h * .42 + 8); c.globalAlpha = 1;
+    for (let i = 0; i < 3; i++) { c.save(); c.translate(rnd(-3, 3), rnd(-3, 3)); c.strokeText("TUKHOR", w / 2, h * .42); c.restore(); }
     c.font = "500 72px Caveat"; c.fillStyle = "#2b2a28";
     c.fillText("< prompt engineer · AI video creator · builder />", w / 2, h * .64);
     // little doodles
@@ -388,7 +418,11 @@ function backWallTex() {
 }
 function roomWallTex() {
   return tex(2048, 1024, (c, w, h) => {
-    paper(c, w, h, "#f2ede2"); ink(c, 1.6, "#45423c");
+    paper(c, w, h, "#f6e6cf");
+    shade(c, 0, 0, w, h * .2, "rgba(120,90,60,.16)", "rgba(120,90,60,0)");
+    wash(c, 0, h * .8, w, h * .2, "#8fc1b1"); c.fillStyle = "#e07a52"; c.fillRect(0, h * .78, w, h * .02);
+    shade(c, 0, h * .9, w, h * .1, "rgba(40,50,45,0)", "rgba(40,50,45,.28)");
+    ink(c, 1.6, "#45423c");
     // window
     const wx = w * .62, wy = h * .12, ww = w * .26, wh = h * .42;
     c.fillStyle = "#e3eef7"; c.fillRect(wx, wy, ww, wh); ink(c, 4); rect(c, wx, wy, ww, wh, 3);
@@ -437,8 +471,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 mount.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#f3efe6");
-scene.fog = new THREE.Fog("#f3efe6", 16, 30);
+scene.background = new THREE.Color("#f1dfc6");
+scene.fog = new THREE.Fog("#f1dfc6", 9, 26);
 const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 78 : 62, innerWidth / innerHeight, 0.05, 100);
 const BASIC = (map, extra = {}) => new THREE.MeshBasicMaterial({ map, ...extra });
 
@@ -454,6 +488,20 @@ for (const s of [-1, 1]) {
 }
 const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), BASIC(backWallTex()));
 back.position.set(0, H / 2, -L + 2); scene.add(back);
+// nakshi-style runner rug down the corridor
+const rugTex = tex(256, 1024, (c, w, h) => {
+  wash(c, 0, 0, w, h, "#c2453a", 1); c.fillStyle = "#f2c14e"; c.fillRect(14, 0, 14, h); c.fillRect(w - 28, 0, 14, h);
+  for (let y = 40; y < h; y += 110) { c.save(); c.translate(w / 2, y + 40); c.rotate(Math.PI / 4); c.fillStyle = "#2f5d73"; c.fillRect(-32, -32, 64, 64); c.fillStyle = "#f6ead6"; c.fillRect(-14, -14, 28, 28); c.restore(); }
+  ink(c, 2.4, "#3a2418"); rect(c, 6, 4, w - 12, h - 8, 2);
+});
+rugTex.wrapT = THREE.RepeatWrapping; rugTex.repeat.set(1, 4);
+const rug = new THREE.Mesh(new THREE.PlaneGeometry(1.4, L - 2.5), BASIC(rugTex)); rug.rotation.x = -Math.PI / 2; rug.position.set(0, .005, -L / 2 + 1.3); scene.add(rug);
+// potted plants
+const potMat = BASIC(plainTex("#e07a52")), leafMat = BASIC(plainTex("#5fae6a"));
+for (const [px, pz] of [[-1.95, -5.9], [1.95, -8.6], [-1.95, -11.6]]) {
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.22, .16, .4, 14), potMat); pot.position.set(px, .2, pz); scene.add(pot);
+  for (let k = 0; k < 5; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(.09, .6, 6), leafMat); lf.position.set(px + rnd(-.08, .08), .62, pz + rnd(-.08, .08)); lf.rotation.set(rnd(-.5, .5), 0, rnd(-.5, .5)); scene.add(lf); }
+}
 
 // doors
 const DOORS = [
