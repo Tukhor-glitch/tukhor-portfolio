@@ -151,7 +151,6 @@ const LINKS = {
   tilottoma: "https://tilottoma-game.vercel.app",
   khelaghor: "https://khelaghor-one.vercel.app",
   lily: "https://golden-lily.vercel.app",
-  mogs: "https://tukhormogs69.vercel.app",
 };
 
 const PROJECTS = {
@@ -161,9 +160,6 @@ const PROJECTS = {
   lily: { title: "Pink Lily", img: "golden-lily.webp", link: LINKS.lily,
     text: "A lily drawn entirely in code. Petals, speckles, stamens and leaves are generated in the browser and the flower blooms on load among floating golden particles. Drag to turn it, double-tap to bloom again.",
     tags: ["Creative coding", "Canvas", "Motion"] },
-  mogs: { title: "TUKHORMOGS", img: "tukhormogs.webp", link: LINKS.mogs,
-    text: "A portrait clip rebuilt from thousands of tiny dots. Touch to scatter them, drag to rotate the figure in 3D, double-tap to rebuild. Made from my own GIF.",
-    tags: ["Interactive art", "3D", "Particles"] },
   model: { title: "Model Portfolio", img: "model-portfolio.webp", link: null,
     text: "Portfolio site for a fashion model (client name hidden for privacy). The hero photo sits behind frosted glass that visitors wipe clear with their cursor, with editorial serif typography and sections for work, digitals, stats and booking.",
     tags: ["Client work", "Web design", "Interaction"] },
@@ -214,7 +210,7 @@ const APPS = {
 
   projects: { title: "Projects", icon: "📁", w: 700, h: 520, html: () => `
     <p class="muted">Double-click a project to open it.</p>
-    <div class="grid">${["khelaghor", "lily", "mogs", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
+    <div class="grid">${["khelaghor", "lily", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
 
   hire: { title: "Hire Me", icon: "💼", w: 560, h: 520, html: () => `
     <h2>Work with me on Fiverr</h2>
