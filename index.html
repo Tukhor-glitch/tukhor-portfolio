@@ -11,6 +11,9 @@
 <meta property="og:url" content="https://tukhor-desk.vercel.app">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3efe6'/%3E%3Cpath d='M14 18h36M32 18v32' stroke='%232b2a28' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link rel="preload" href="room.glb" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Hind+Siliguri:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -323,6 +326,7 @@ function card(id) {
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -450,7 +454,7 @@ function screenTexReal() {
 }
 
 /* ======================= SCENE (realistic: Blender room + PBR corridor) ======================= */
-await Promise.all([document.fonts.load("700 64px Caveat"), document.fonts.load("500 40px Caveat"), document.fonts.load("600 40px 'Hind Siliguri'"), document.fonts.load("700 40px Inter")]).catch(() => {});
+await Promise.race([Promise.all([document.fonts.load("700 64px Caveat"), document.fonts.load("500 40px Caveat"), document.fonts.load("600 40px 'Hind Siliguri'"), document.fonts.load("700 40px Inter")]).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // never wait long on slow networks
 
 const loadEl = document.getElementById("loading");
 const LOW = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
@@ -548,27 +552,26 @@ function artTex() {
 
 /* ---------- load the Blender room ---------- */
 const manager = new THREE.LoadingManager();
-manager.onProgress = (u, a, b) => { loadEl.textContent = `setting up the desk… ${Math.round(a / b * 100)}%`; };
+manager.onProgress = (u, a, b) => { if (loadEl.isConnected) loadEl.textContent = `opening the door… ${Math.round(a / b * 100)}%`; };
 const draco = new DRACOLoader(); draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/");
-const gltfLoader = new GLTFLoader(manager); gltfLoader.setDRACOLoader(draco);
+const gltfLoader = new GLTFLoader(manager); gltfLoader.setDRACOLoader(draco); gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 loadEl.textContent = "setting up the desk…";
-const glbs = await Promise.all(["room", "books_a", "books_b"].map(n => gltfLoader.loadAsync(`${n}.glb`)));
-const roomModel = glbs[0].scene; glbs.slice(1).forEach(g => roomModel.add(...g.scene.children));
+const roomModel = (await gltfLoader.loadAsync(`room.glb`)).scene;   // books come later, in the background
 const M = {}; roomModel.traverse(o => { if (o.isMesh) { const m = o.material; if (m && !M[m.name]) M[m.name] = m; } });
 const SPINES = ["#a7765f", "#7f8d9a", "#c2a774", "#7f8c62", "#9a8696", "#b48f73", "#6f7f78", "#a8996a", "#7a6553", "#8c9474", "#c9b89a", "#5f6b5a"];
 const tinted = {};
+function tintBook(o) {
+  const n = o.material.name, k = o.name.length % SPINES.length + (o.name.charCodeAt(o.name.length - 1) % 3), key = n + k;
+  if (!tinted[key]) { tinted[key] = o.material.clone(); tinted[key].color = new THREE.Color(SPINES[k % SPINES.length]).multiplyScalar(1.15); }
+  o.material = tinted[key];
+}
 let screenMesh = null, fanBlades = null, bulb = null;
 roomModel.traverse(o => {
   if (o.name === "Fan_Blades") fanBlades = o;
   if (!o.isMesh) return;
   o.castShadow = true; o.receiveShadow = true;
   const n = o.material.name;
-  if (/^(book_|catalogue_|magazine_)/.test(n)) {
-    const k = o.name.length % SPINES.length + (o.name.charCodeAt(o.name.length - 1) % 3);
-    const key = n + k;
-    if (!tinted[key]) { tinted[key] = o.material.clone(); tinted[key].color = new THREE.Color(SPINES[k % SPINES.length]).multiplyScalar(1.15); }
-    o.material = tinted[key];
-  }
+  if (/^(book_|catalogue_|magazine_)/.test(n)) tintBook(o);
   if (n === "SCREEN") { screenMesh = o; o.castShadow = false; }
   if (n === "SKY") { o.material = new THREE.MeshBasicMaterial({ map: skyTexture(), toneMapped: false, fog: false, color: new THREE.Color(1.25, 1.2, 1.1) }); o.castShadow = false; o.receiveShadow = false; }
   if (n === "POSTER_FF") o.material = new THREE.MeshStandardMaterial({ map: glbTex(posterTex(["FUTURE", "FLOW"], "#d9b48a", "#2b2418", "Bangla AI course · futureflowacademy")), roughness: .55 });
@@ -806,6 +809,12 @@ const screenGlow = new THREE.RectAreaLight("#b9d3ff", 1.4, .6, .34); screenGlow.
 const motes = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: ctex(64, 64, (c, w, h) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }), color: "#fff1d0", size: .016, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }));
 { const n = LOW ? 160 : 400, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = .6 + Math.random() * 2; p[i * 3 + 1] = .4 + Math.random() * 2.2; p[i * 3 + 2] = -2.9 + Math.random() * 2.4; } motes.geometry.setAttribute("position", new THREE.BufferAttribute(p, 3)); }
 room.add(motes);
+
+// books: loaded after the corridor is already on screen
+setTimeout(() => gltfLoader.loadAsync(`books.glb`).then(g => {
+  g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; tintBook(o); } });
+  roomModel.add(g.scene);
+}).catch(() => {}), 400);
 
 /* ---------- post-processing: filmic grade for everyone, bloom on desktop ---------- */
 let composer = new EffectComposer(renderer);
