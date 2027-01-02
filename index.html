@@ -41,79 +41,81 @@
   /* ---------- XP DESKTOP ---------- */
   #desktop { position: fixed; inset: 0; display: none; user-select: none;
     background:
-      radial-gradient(120% 60% at 30% 108%, #5fb83b 0 38%, transparent 38.3%),
-      radial-gradient(140% 70% at 85% 115%, #4aa32c 0 40%, transparent 40.3%),
-      radial-gradient(60% 40% at 70% 18%, #ffffff55, transparent 70%),
-      radial-gradient(40% 20% at 20% 25%, #ffffff40, transparent 70%),
-      linear-gradient(#2f7fe0 0%, #66aef3 45%, #a7d3f7 70%, #c9e6f7 100%);
+      radial-gradient(120% 60% at 30% 108%, #8d9866 0 38%, transparent 38.3%),
+      radial-gradient(140% 70% at 85% 115%, #74804f 0 40%, transparent 40.3%),
+      radial-gradient(60% 40% at 61.8% 20%, #fff6e455, transparent 70%),
+      radial-gradient(40% 20% at 23.6% 26%, #ffffff33, transparent 70%),
+      linear-gradient(#8ea2ad 0%, #b6c1bf 38.2%, #dcd6c4 61.8%, #eadfc8 100%);
   }
-  #icons { position: absolute; top: 18px; left: 14px; bottom: 52px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
-  .icon { width: 88px; padding: 6px 2px; text-align: center; color: #fff; font: 12.5px Inter, sans-serif; background: none; text-shadow: 1px 1px 1px #000, 0 0 4px #000c; cursor: pointer; border: 1px dotted transparent; border-radius: 3px; }
+  #icons { position: absolute; top: 21px; left: 13px; bottom: 55px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+  .icon { width: 89px; padding: 8px 2px; text-align: center; color: #fff; font: 12.5px Inter, sans-serif; background: none; text-shadow: 1px 1px 1px #000, 0 0 4px #000c; cursor: pointer; border: 1px dotted transparent; border-radius: 3px; }
   .icon:hover { background: #ffffff22; }
+  @keyframes nudge { 0%,100% { transform: translateY(0) } 30% { transform: translateY(-8px) } 55% { transform: translateY(0) } 75% { transform: translateY(-3px) } }
+  .icon.nudge { animation: nudge .9s ease both; }
   .icon:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-  .icon.sel { background: #3168d566; border-color: #fff8; }
+  .icon.sel { background: #4d5a3c66; border-color: #fff8; }
   .icon .ic { width: 48px; height: 48px; margin: 0 auto 6px; display: grid; place-items: center; filter: drop-shadow(1px 2px 2px #0005); }
   .icon .ic svg { width: 46px; height: 46px; }
   .icon .ic img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
 
-  .win { position: absolute; min-width: 300px; background: #ece9d8; border: 1px solid #0831d9; border-radius: 8px 8px 3px 3px; box-shadow: 2px 4px 16px #0007; display: flex; flex-direction: column; overflow: hidden; }
+  .win { position: absolute; min-width: 300px; background: #e9e2d0; border: 1px solid #4a573a; border-radius: 8px 8px 3px 3px; box-shadow: 2px 4px 16px #0007; display: flex; flex-direction: column; overflow: hidden; }
   .win.inactive .tb { filter: saturate(.45) brightness(1.15); }
   .tb { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; color: #fff; font-weight: 700; font-size: 13px; text-shadow: 1px 1px #0005; cursor: move;
-    background: linear-gradient(#0997ff 0%, #0053ee 9%, #0050ee 18%, #06f 40%, #0061f5 70%, #0042d6 90%, #0033a8 100%); }
+    background: linear-gradient(#8e9a6c 0%, #6f7c4f 9%, #6a774b 18%, #75835a 40%, #6c7a4e 70%, #5c6942 90%, #4c5836 100%); }
   .tb .t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .tb button { width: 22px; height: 22px; border: 1px solid #fff; border-radius: 3px; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer; padding: 0; background: linear-gradient(#3c8df5, #1757d5); }
-  .tb button.x { background: linear-gradient(#e47b5b, #c3401b); }
-  .body { flex: 1; overflow: auto; background: #fff; margin: 0 3px 3px; border: 1px solid #919b9c; padding: 30px 34px 34px; color: #222; font-size: 15px; line-height: 1.65; user-select: text; }
+  .tb button { width: 22px; height: 22px; border: 1px solid #fff; border-radius: 3px; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer; padding: 0; background: linear-gradient(#8a9670, #5f6b45); }
+  .tb button.x { background: linear-gradient(#cf8a68, #a9593a); }
+  .body { flex: 1; overflow: auto; background: #fff; margin: 0 3px 3px; border: 1px solid #919b9c; padding: 34px 34px 34px; color: #2b2a26; font-size: 15px; line-height: 1.618; user-select: text; }
   .body > * { max-width: 64ch; }
   .body > .shots, .body > .grid { max-width: none; }
-  .body h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
-  .kicker { font: 700 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #0a58d8; margin: 0 0 10px; }
-  .body p { margin: 0 0 16px; }
-  .body .lead { font-size: 17px; color: #111; }
+  .body h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.236; letter-spacing: -.01em; }
+  .kicker { font: 700 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #6a7546; margin: 0 0 13px; }
+  .body p { margin: 0 0 13px; }
+  .body .lead { font-size: 19px; line-height: 1.5; color: #1f1e1b; }
   .body .bn { font-size: 16px; color: #444; }
-  .section { margin-top: 26px; padding-top: 22px; border-top: 1px solid #eee; }
+  .section { margin-top: 34px; padding-top: 21px; border-top: 1px solid #e8e2d2; }
   .muted { color: #6b6b6b; font-size: 13.5px; }
-  .btn { display: inline-block; margin: 6px 8px 0 0; padding: 8px 16px; font-size: 14px; color: #000; text-decoration: none; background: linear-gradient(#fff, #e3e3db); border: 1px solid #003c74; border-radius: 3px; cursor: pointer; }
-  .btn:hover, .btn:focus-visible { box-shadow: inset 0 0 0 2px #f8b636; outline: none; }
-  .btn.primary { color: #fff; font-weight: 600; border-color: #1f6b17; background: linear-gradient(#5ec34f, #3c9a32 55%, #2f8a25); text-shadow: 0 1px 1px #0004; }
-  .actions { margin-top: 22px; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 8px; }
+  .btn { display: inline-block; margin: 6px 8px 0 0; padding: 8px 16px; font-size: 14px; color: #000; text-decoration: none; background: linear-gradient(#fff, #e3e3db); border: 1px solid #5c6942; border-radius: 3px; cursor: pointer; }
+  .btn:hover, .btn:focus-visible { box-shadow: inset 0 0 0 2px #d9b46a; outline: none; }
+  .btn.primary { color: #fff; font-weight: 600; border-color: #4c5836; background: linear-gradient(#8e9a6c, #6f7c4f 55%, #5c6942); text-shadow: 0 1px 1px #0004; }
+  .actions { margin-top: 21px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(233px, 1fr)); gap: 13px; margin: 21px 0 8px; }
   .shots img { width: 100%; border: 1px solid #bbb; border-radius: 3px; cursor: zoom-in; display: block; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px 18px; margin-top: 18px; }
-  .card { cursor: pointer; text-align: left; font: inherit; font-size: 13px; padding: 8px; border-radius: 6px; border: 0; background: none; color: inherit; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 21px 13px; margin-top: 21px; }
+  .card { cursor: pointer; text-align: left; font: inherit; font-size: 13px; padding: 8px; border-radius: 6px; border: 0; background: none; color: inherit; display: flex; flex-direction: column; justify-content: flex-start; align-self: start; }
   .card span { display: block; color: #6b6b6b; font-size: 12.5px; margin-top: 2px; }
-  .card:hover, .card:focus-visible { background: #e8f0fd; outline: none; }
-  .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 1px solid #ccc; border-radius: 3px; }
+  .card:hover, .card:focus-visible { background: #f1ecdf; outline: none; }
+  .card img { width: 100%; aspect-ratio: 1.618; object-fit: cover; border: 1px solid #ccc; border-radius: 3px; }
   .card b { display: block; margin-top: 8px; font-size: 14px; }
-  .gig { border: 1px solid #e2e2e2; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .gig { border: 1px solid #e6dfcd; border-radius: 8px; padding: 13px 21px; margin-bottom: 13px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   .gig b { display: block; font-weight: 600; }
-  .gig .price { white-space: nowrap; color: #1f6b17; font-weight: 700; }
+  .gig .price { white-space: nowrap; color: #5c6942; font-weight: 700; }
   .tags { margin-top: 6px; }
-  .tags span { display: inline-block; font-size: 12.5px; background: #f3f6fb; border: 1px solid #d5e0f0; border-radius: 12px; padding: 3px 11px; margin: 4px 6px 4px 0; }
-  .about { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
-  .about img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; border: 2px solid #fff; box-shadow: 0 1px 4px #0005; }
+  .tags span { display: inline-block; font-size: 12.5px; background: #f4f1e6; border: 1px solid #ddd5bf; border-radius: 12px; padding: 3px 11px; margin: 4px 6px 4px 0; }
+  .about { display: flex; gap: 21px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .about img { width: 89px; height: 89px; border-radius: 8px; object-fit: cover; border: 2px solid #fff; box-shadow: 0 1px 4px #0005; }
   .viewer img { width: 100%; display: block; }
 
   #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: flex; align-items: center; z-index: 9000;
-    background: linear-gradient(#1f2f86 0, #3168d5 3%, #4993e6 6%, #2157d7 10%, #2663da 50%, #245edb 90%, #1941a5 100%); }
+    background: linear-gradient(#3e4a2f 0, #6a774b 3%, #8a9668 6%, #66734a 10%, #697650 50%, #647149 90%, #4a5637 100%); }
   #start { height: 40px; padding: 0 18px 0 12px; display: flex; align-items: center; gap: 6px; color: #fff; font: italic 700 19px Inter, sans-serif; text-shadow: 1px 1px 2px #0007; cursor: pointer; border-radius: 0 12px 12px 0;
-    background: linear-gradient(#3c9a32 0, #5ec34f 8%, #3c9a32 40%, #2f8a25 90%, #26701e 100%); }
+    background: linear-gradient(#a0643f 0, #c98a5f 8%, #ad6e47 40%, #94573a 90%, #7c4730 100%); }
   #start:hover { filter: brightness(1.1); }
   #tasks { flex: 1; display: flex; gap: 4px; padding: 0 6px; overflow: hidden; }
-  .task { max-width: 170px; flex: 1 1 0; height: 30px; padding: 0 10px; display: flex; align-items: center; color: #fff; font-size: 12px; border-radius: 3px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #3c81f3; border: 1px solid #1d4ec2; }
-  .task.on { background: #1e4fc2; box-shadow: inset 1px 1px 3px #0008; }
-  #tray { height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 12px; background: linear-gradient(#0c59b9, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 50%, #0d8dea 90%, #0b6dd1 100%); border-left: 1px solid #092e90; }
+  .task { max-width: 170px; flex: 1 1 0; height: 30px; padding: 0 10px; display: flex; align-items: center; color: #fff; font-size: 12px; border-radius: 3px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #7a8758; border: 1px solid #556240; }
+  .task.on { background: #56633f; box-shadow: inset 1px 1px 3px #0008; }
+  #tray { height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 12px; background: linear-gradient(#4f5b3a, #7d8a5e 6%, #8c996b 10%, #7e8b5f 14%, #76835a 50%, #717e56 90%, #5c6846 100%); border-left: 1px solid #3e4a2f; }
   #tray a { color: #fff; text-decoration: none; font-size: 16px; }
 
   #startMenu { position: absolute; left: 0; bottom: 40px; width: 340px; display: none; z-index: 9500; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 2px -2px 14px #0008; background: #fff; }
-  #startMenu .top { display: flex; align-items: center; gap: 10px; padding: 10px; color: #fff; font-weight: 700; font-size: 15px; background: linear-gradient(#1868ce, #0e60cb 12%, #0e60cb 88%, #1155ae); }
+  #startMenu .top { display: flex; align-items: center; gap: 10px; padding: 10px; color: #fff; font-weight: 700; font-size: 15px; background: linear-gradient(#7d8a5e, #6a774b 12%, #6a774b 88%, #5a6740); }
   #startMenu .top img { width: 44px; height: 44px; border-radius: 4px; border: 2px solid #fff; object-fit: cover; }
   #startMenu .items { display: grid; grid-template-columns: 1fr 1fr; }
   #startMenu .col { padding: 6px; }
-  #startMenu .col.r { background: #d3e5fa; border-left: 1px solid #95bdee; }
+  #startMenu .col.r { background: #efe8d7; border-left: 1px solid #d3c8ad; }
   #startMenu .it { display: flex; align-items: center; gap: 8px; padding: 6px; font-size: 13px; border-radius: 3px; cursor: pointer; }
-  #startMenu .it:hover { background: #316ac5; color: #fff; }
-  #startMenu .bottom { padding: 6px 10px; text-align: right; background: linear-gradient(#4282d6, #3b7bd3 50%, #2a69c4); }
+  #startMenu .it:hover { background: #6a774b; color: #fff; }
+  #startMenu .bottom { padding: 6px 10px; text-align: right; background: linear-gradient(#7d8a5e, #75835a 50%, #66734f); }
   #startMenu .bottom span { color: #fff; font-size: 12px; cursor: pointer; }
 
   #note { position: absolute; top: 34px; right: 46px; width: 290px; padding: 22px 24px 20px; font-family: Caveat, cursive; font-size: 24px; line-height: 1.25; color: var(--ink);
@@ -159,7 +161,7 @@
   <div id="note">
     <b>hi, I'm Tukhor</b>
     <p>I build things with AI: a Bangla AI course, psychology reels, tiny browser games and websites like this one.</p>
-    <p style="font-size:.85em" id="noteHint">double-click an icon to look around ↖</p>
+    <p style="font-size:.85em" id="noteHint">click any icon to look around ↖</p>
     <a class="go" href="#" data-open="hire">hire me →</a>
   </div>
   <div id="startMenu">
@@ -240,7 +242,7 @@ const PROJECTS = {
 };
 
 const APPS = {
-  about: { title: "About Me", icon: "<img src='me.jpg' alt=''>", w: 640, h: 600, html: () => `
+  about: { title: "About Me", icon: "<img src='me.jpg' alt=''>", w: 760, h: 470, html: () => `
     <div class="about"><img src="me.jpg" alt="Nehal Ahmed Sakib">
       <div style="flex:1;min-width:220px">
         <p class="kicker">Dhaka, Bangladesh</p>
@@ -255,7 +257,7 @@ const APPS = {
     </div>
     <div class="actions"><a class="btn primary" href="#" data-open="hire">Work with me</a><a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">GitHub ↗</a></div>` },
 
-  futureflow: { title: "Future Flow", icon: SVG.cap, w: 780, h: 620, html: () => `
+  futureflow: { title: "Future Flow", icon: SVG.cap, w: 890, h: 550, html: () => `
     <p class="kicker">AI course · Bangla</p>
     <h2>Future Flow Academy</h2>
     <p class="bn">লাইফ খালি আউট অফ সিলেবাস থেকে ধরে। আমরা ওইটাই পড়াই।</p>
@@ -268,7 +270,7 @@ const APPS = {
     </div>
     <div class="actions"><a class="btn primary" href="${LINKS.futureflow}" target="_blank" rel="noopener">Visit the site ↗</a><a class="btn" href="#" data-proj="khelaghor">Khelaghor: 14 student projects</a></div>` },
 
-  psych: { title: "Tukhor Psychology", icon: SVG.brain, w: 600, h: 460, html: () => `
+  psych: { title: "Tukhor Psychology", icon: SVG.brain, w: 700, h: 433, html: () => `
     <p class="kicker">YouTube · Instagram · Facebook</p>
     <h2>Tukhor Psychology</h2>
     <p class="bn">মনের ভেতরের ব্যাপারগুলো সহজ বাংলায়, ছোট ছোট ভিডিওতে।</p>
@@ -276,27 +278,27 @@ const APPS = {
     <div class="tags"><span>Scriptwriting</span><span>Voiceover</span><span>Reels editing</span><span>Motion graphics</span></div>
     <div class="actions"><a class="btn primary" href="https://www.youtube.com/@TUKHORPSYCHOLOGY" target="_blank" rel="noopener">▶ YouTube</a><a class="btn" href="https://www.instagram.com/tukhor.psychology/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.facebook.com/tukhor.psychology" target="_blank" rel="noopener">Facebook</a></div>` },
 
-  tinyplay: { title: "Tiny Play", icon: SVG.pad, w: 760, h: 640, html: () => `
+  tinyplay: { title: "Tiny Play", icon: SVG.pad, w: 890, h: 550, html: () => `
     <p class="kicker">Browser games</p>
     <h2>Tiny Play Studio</h2>
     <p>Small browser games that open in one tap, no download. Bangla stories, pixel art and simple controls that work on any phone. We turn people's real memories into games.</p>
     <div class="grid">${["shakrain", "mitu", "misterfive", "lalchata", "tilottoma"].map(card).join("")}</div>
     <div class="actions"><a class="btn primary" href="${LINKS.tinyplayig}" target="_blank" rel="noopener">Tiny Play on Instagram ↗</a></div>` },
 
-  projects: { title: "Projects", icon: SVG.folder, w: 760, h: 600, html: () => `
+  projects: { title: "Projects", icon: SVG.folder, w: 890, h: 550, html: () => `
     <p class="kicker">Selected work</p>
     <h2>Projects</h2>
     <p class="muted">Click a project to open it.</p>
     <div class="grid">${["khelaghor", "shakrain", "mitu", "misterfive", "lily", "model", "lalchata", "tilottoma"].map(card).join("")}</div>` },
 
-  poetry: { title: "Poetry", icon: SVG.pen, w: 560, h: 420, html: () => `
+  poetry: { title: "Poetry", icon: SVG.pen, w: 610, h: 377, html: () => `
     <p class="kicker">Poetry · Medium</p>
     <h2>Poems by Tukhor</h2>
     <blockquote style="margin:18px 0;padding:14px 18px;border-left:4px solid #a8b38a;background:#f6f4ea;font:600 24px/1.4 Caveat,cursive">"Sky is a poetry, cloud is my reflection.<br>I murdered my reflection."</blockquote>
     <p>When I'm not building with AI, I write. Short, strange English poems about the sky, the self and the people in between.</p>
     <div class="actions"><a class="btn primary" href="${LINKS.medium}" target="_blank" rel="noopener">Read on Medium ↗</a></div>` },
 
-  hire: { title: "Hire Me", icon: SVG.case, w: 600, h: 560, html: () => `
+  hire: { title: "Hire Me", icon: SVG.case, w: 760, h: 470, html: () => `
     <p class="kicker">Available for work</p>
     <h2>Hire me on Fiverr</h2>
     <p>Orders, messages and payment all go through Fiverr, so you are protected end to end.</p>
@@ -431,16 +433,16 @@ function meTex(frame) {
 
 function screenTexReal() {
   return tex(1024, 580, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5f86b8"); g.addColorStop(.62, "#b9cbd9"); g.addColorStop(1, "#d8dfd0");
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#8ea2ad"); g.addColorStop(.382, "#b6c1bf"); g.addColorStop(.618, "#dcd6c4"); g.addColorStop(1, "#eadfc8");
     c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.fillStyle = "#7f9a5c"; c.beginPath(); c.ellipse(w * .35, h * 1.08, w * .75, h * .4, 0, 0, 7); c.fill();
-    c.fillStyle = "#93ab6c"; c.beginPath(); c.ellipse(w * .9, h * 1.15, w * .5, h * .35, 0, 0, 7); c.fill();
-    c.fillStyle = "#2f5a9e"; c.fillRect(0, h - 30, w, 30); c.fillStyle = "#4f8a3a"; c.fillRect(0, h - 30, 100, 30);
+    c.fillStyle = "#8d9866"; c.beginPath(); c.ellipse(w * .35, h * 1.08, w * .75, h * .4, 0, 0, 7); c.fill();
+    c.fillStyle = "#74804f"; c.beginPath(); c.ellipse(w * .9, h * 1.15, w * .5, h * .35, 0, 0, 7); c.fill();
+    c.fillStyle = "#66734a"; c.fillRect(0, h - 30, w, 30); c.fillStyle = "#ad6e47"; c.fillRect(0, h - 30, 100, 30);
     c.fillStyle = "#fff"; c.font = "italic 700 20px Inter"; c.fillText("start", 22, h - 9);
     const names = ["About Me", "Future Flow", "Psychology", "Tiny Play", "Projects", "Poetry"];
     c.font = "600 15px Inter"; c.textAlign = "center";
     names.forEach((n, i) => { const x = 60, y = 40 + i * 80; c.fillStyle = ["#e0b07a", "#e8a25c", "#b8a6d6", "#9ccf8e", "#e7c56a", "#f0d7dc"][i]; c.fillRect(x - 20, y, 40, 34); c.fillStyle = "#fff"; c.fillText(n, x, y + 54); });
-    c.fillStyle = "rgba(255,255,255,.92)"; c.fillRect(260, 70, 520, 330); c.fillStyle = "#2f5a9e"; c.fillRect(260, 70, 520, 30);
+    c.fillStyle = "rgba(255,255,255,.94)"; c.fillRect(260, 70, 534, 330); c.fillStyle = "#6f7c4f"; c.fillRect(260, 70, 534, 30);
     c.fillStyle = "#fff"; c.textAlign = "left"; c.font = "700 16px Inter"; c.fillText("About Me", 272, 91);
     c.fillStyle = "#2b2a28"; c.font = "800 34px Inter"; c.fillText("hi, I'm Tukhor", 290, 160);
     c.font = "400 18px Inter"; ["I build things with AI: a Bangla AI", "course, psychology reels, tiny", "browser games and websites."].forEach((l, i) => c.fillText(l, 290, 200 + i * 28));
@@ -464,6 +466,7 @@ RectAreaLightUniformsLib.init();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#1d1b18");
+scene.fog = new THREE.Fog("#6e604c", 6, 24);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 scene.environmentIntensity = 0.22;
@@ -567,7 +570,7 @@ roomModel.traverse(o => {
     o.material = tinted[key];
   }
   if (n === "SCREEN") { screenMesh = o; o.castShadow = false; }
-  if (n === "SKY") { o.material = new THREE.MeshBasicMaterial({ map: skyTexture(), toneMapped: false, color: new THREE.Color(1.25, 1.2, 1.1) }); o.castShadow = false; o.receiveShadow = false; }
+  if (n === "SKY") { o.material = new THREE.MeshBasicMaterial({ map: skyTexture(), toneMapped: false, fog: false, color: new THREE.Color(1.25, 1.2, 1.1) }); o.castShadow = false; o.receiveShadow = false; }
   if (n === "POSTER_FF") o.material = new THREE.MeshStandardMaterial({ map: glbTex(posterTex(["FUTURE", "FLOW"], "#d9b48a", "#2b2418", "Bangla AI course · futureflowacademy")), roughness: .55 });
   if (n === "POSTER_TP") o.material = new THREE.MeshStandardMaterial({ map: glbTex(posterTex(["TUKHOR", "PSYCH."], "#b6aabf", "#231e28", "everyday psychology, in Bangla")), roughness: .55 });
   if (n === "CALENDAR") o.material = new THREE.MeshStandardMaterial({ map: glbTex(calendarTex()), roughness: .8 });
@@ -598,7 +601,7 @@ const corridor = new THREE.Group(); scene.add(corridor);
 function add(geo, mat, x, y, z, rx = 0, ry = 0, parent = corridor) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
 const zc = -L / 2 + 2;
 add(new THREE.PlaneGeometry(W, L), tiled(oak, W / 1.2, L / 1.2), 0, 0, zc, -Math.PI / 2);
-{ const cm = tiled(plaster, W / 3, L / 3); cm.color = new THREE.Color(1.55, 1.5, 1.42); add(new THREE.PlaneGeometry(W, L), cm, 0, H, zc, Math.PI / 2); }
+{ const cm = tiled(plaster, W / 3, L / 3); cm.color = new THREE.Color(1.85, 1.82, 1.74); cm.emissive = new THREE.Color("#3a352c"); cm.emissiveIntensity = .5; add(new THREE.PlaneGeometry(W, L), cm, 0, H, zc, Math.PI / 2); }
 for (const s of [-1, 1]) {
   add(new THREE.PlaneGeometry(L, H), tiled(plaster, L / 3, 1), s * W / 2, H / 2, zc, 0, -s * Math.PI / 2);
   add(new THREE.BoxGeometry(.02, 1.0, L), olive, s * (W / 2 - .01), .5, zc);                       // wainscot
@@ -615,9 +618,9 @@ add(new THREE.PlaneGeometry(1.1, L - 3), stdM("#ffffff", 1, 0, { map: runner }),
 // framed name print on the back wall + Tukhor's own pencil sketch pinned beside it
 const art = add(new THREE.BoxGeometry(1.7, 1.0, .04), frameWood, -.25, 1.85, -L + 2.03);
 add(new THREE.PlaneGeometry(1.56, .88), stdM("#fff", .6, 0, { map: artTex() }), -.25, 1.85, -L + 2.052);
-const sketch = add(new THREE.PlaneGeometry(.42, .62), stdM("#fff", .85, 0, { map: meTex(0), transparent: true, alphaTest: .02 }), 1.05, 1.72, -L + 2.02, 0, 0);
+const sketch = add(new THREE.PlaneGeometry(.56, .82), stdM("#fff", .85, 0, { map: meTex(0), transparent: true, alphaTest: .02 }), 1.05, 1.72, -L + 2.02, 0, 0);
 sketch.rotation.z = -.06; sketch.castShadow = false;
-const paperSheet = add(new THREE.PlaneGeometry(.46, .66), stdM("#f6f0e2", .9), 1.05, 1.72, -L + 2.015); paperSheet.rotation.z = -.06; paperSheet.castShadow = false;
+const paperSheet = add(new THREE.PlaneGeometry(.6, .86), stdM("#f6f0e2", .9), 1.05, 1.72, -L + 2.015); paperSheet.rotation.z = -.06; paperSheet.castShadow = false;
 const tape = stdM("#efe3b8", .7, 0, { transparent: true, opacity: .85 });
 add(new THREE.PlaneGeometry(.12, .04), tape, 1.04, 2.04, -L + 2.025).rotation.z = .2;
 // picture light over the print
@@ -947,8 +950,8 @@ window.__desktopInit = function () {
     const a = APPS[id], el = document.createElement("button");
     el.className = "icon"; el.setAttribute("role", "listitem"); el.innerHTML = `<div class="ic">${a.icon}</div>${a.title}`;
     el.onkeydown = e => { if (e.key === "Enter") openApp(id); };
-    el.onclick = () => { document.querySelectorAll(".icon").forEach(i => i.classList.remove("sel")); el.classList.add("sel"); if (matchMedia("(pointer:coarse)").matches) openApp(id); };
-    el.ondblclick = () => openApp(id);
+    el.onclick = () => { document.querySelectorAll(".icon").forEach(i => i.classList.remove("sel")); el.classList.add("sel"); openApp(id); };
+    el.title = "Open " + a.title;
     icons.appendChild(el);
   }
   const L = document.getElementById("smLeft"), R = document.getElementById("smRight");
@@ -960,6 +963,8 @@ window.__desktopInit = function () {
   document.getElementById("replay").onclick = () => { document.getElementById("startMenu").style.display = "none"; window.replayIntro(); };
   if (matchMedia("(pointer:coarse)").matches) document.getElementById("noteHint").textContent = "tap an icon to look around ↑";
   tick(); setInterval(tick, 15000);
+  // a little wave across the icons so people see they are clickable
+  setTimeout(() => document.querySelectorAll(".icon").forEach((ic, i) => setTimeout(() => { ic.classList.add("nudge"); setTimeout(() => ic.classList.remove("nudge"), 1000); }, i * 90)), 700);
 };
 function smItem(id) {
   const a = APPS[id], el = document.createElement("div");
@@ -985,10 +990,10 @@ function openProject(pid) {
     <div class="shots" style="grid-template-columns:1fr">${imgs}</div>
     <h2 style="margin-top:18px">${p.title}</h2><p>${p.text}</p>
     <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
-    <div class="actions">${p.link ? `<a class="btn primary" href="${p.link}" target="_blank" rel="noopener">Open live site ↗</a>` : `<span class="muted">Live link kept private for the client.</span>`}</div>`, 660, 620);
+    <div class="actions">${p.link ? `<a class="btn primary" href="${p.link}" target="_blank" rel="noopener">Open live site ↗</a>` : `<span class="muted">Live link kept private for the client.</span>`}</div>`, 760, 470);
 }
 function viewImage(src) {
-  makeWin("img-" + src, src.split("/").pop(), `<div class="viewer"><img src="${src}" alt=""></div>`, 860, 520);
+  makeWin("img-" + src, src.split("/").pop(), `<div class="viewer"><img src="${src}" alt=""></div>`, 890, 550);
 }
 
 function makeWin(id, title, html, w, h) {
@@ -997,7 +1002,8 @@ function makeWin(id, title, html, w, h) {
   w = Math.min(w, vw - 20); h = Math.min(h, vh - 20);
   const iconsRight = innerWidth > 640 ? document.getElementById("icons").getBoundingClientRect().right + 14 : 10;
   w = Math.min(w, vw - iconsRight - 10);
-  const x = Math.max(iconsRight, (vw - w) / 2 - 160 + cascade * 26), y = Math.max(10, (vh - h) / 2 - 30 + cascade * 22);
+  const PHI = 1.618, gx = iconsRight + (vw - iconsRight - w) / (PHI * PHI);   // left edge on the golden section of the free space
+  const x = Math.max(iconsRight, gx + cascade * 21), y = Math.max(8, (vh - h) / (PHI * PHI) + cascade * 21); // optical centre (38.2%)
   cascade = (cascade + 1) % 6;
   el.className = "win"; el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
   el.innerHTML = `<div class="tb"><span class="t">${title}</span><button title="Minimize">_</button><button title="Maximize">□</button><button class="x" title="Close">✕</button></div><div class="body">${html}</div>`;
@@ -1016,7 +1022,7 @@ function makeWin(id, title, html, w, h) {
   task.onclick = () => { if (el.style.display === "none") { el.style.display = "flex"; focus(id); } else if (task.classList.contains("on")) bMin.onclick(); else focus(id); };
   el.addEventListener("pointerdown", () => focus(id));
   drag(el, el.querySelector(".tb"));
-  el.querySelectorAll("[data-proj]").forEach(c => { c.ondblclick = () => openProject(c.dataset.proj); if (c.classList.contains("btn") || matchMedia("(pointer:coarse)").matches) c.onclick = () => openProject(c.dataset.proj); });
+  el.querySelectorAll("[data-proj]").forEach(c => { c.onclick = () => openProject(c.dataset.proj); });
   el.querySelectorAll("[data-proj]").forEach(c => c.onclick = e => { e.preventDefault(); openProject(c.dataset.proj); });
   el.querySelectorAll("[data-open]").forEach(c => c.onclick = e => { e.preventDefault(); openApp(c.dataset.open); });
   el.querySelectorAll(".shots img").forEach(i => i.onclick = () => viewImage(i.getAttribute("src")));
