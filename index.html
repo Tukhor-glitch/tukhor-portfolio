@@ -325,7 +325,6 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
@@ -455,9 +454,9 @@ const loadEl = document.getElementById("loading");
 const LOW = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
 const mount = document.getElementById("intro");
 const renderer = new THREE.WebGLRenderer({ antialias: LOW, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.5 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.4 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 mount.appendChild(renderer.domElement);
@@ -467,7 +466,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color("#1d1b18");
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-scene.environmentIntensity = 0.32;
+scene.environmentIntensity = 0.22;
 const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 74 : 58, innerWidth / innerHeight, 0.03, 80);
 
 /* ---------- canvas textures for art, screen, rug, sky ---------- */
@@ -624,15 +623,15 @@ const plBar = add(new THREE.CylinderGeometry(.018, .018, .7, 12), stdM("#b8955a"
 const picLight = new THREE.SpotLight("#ffd9a0", LOW ? 6 : 9, 3, .9, .7, 1.2); picLight.position.set(-.25, 2.45, -L + 2.2); picLight.target.position.set(-.25, 1.6, -L + 2); corridor.add(picLight, picLight.target);
 
 // ceiling light panels (real area lights)
-const panelMat = new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#fff1da", emissiveIntensity: 2.2 });
+const panelMat = new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#fff1da", emissiveIntensity: 1.6 });
 const lightZs = LOW ? [-1.5, -8.5] : [.6, -3.4, -7.4, -11.2];
 for (const z of lightZs) {
   add(new THREE.BoxGeometry(.5, .03, 1.1), panelMat, 0, H - .015, z).castShadow = false;
-  const ra = new THREE.RectAreaLight("#ffe9c9", LOW ? 9 : 6.5, .5, 1.1); ra.position.set(0, H - .04, z); ra.lookAt(0, 0, z); corridor.add(ra);
+  const ra = new THREE.RectAreaLight("#ffe9c9", LOW ? 6 : 4.2, .5, 1.1); ra.position.set(0, H - .04, z); ra.lookAt(0, 0, z); corridor.add(ra);
 }
-corridor.add(new THREE.HemisphereLight("#fff4e0", "#5a4a36", .35));
+corridor.add(new THREE.HemisphereLight("#fff4e0", "#5a4a36", .18));
 // one soft key light from the front for shadows (plants, avatar sketch, door frames)
-const key = new THREE.SpotLight("#ffe2b8", LOW ? 14 : 18, 18, .55, .9, 1.4); key.position.set(.4, H - .1, 1.6); key.target.position.set(0, 0, -8);
+const key = new THREE.SpotLight("#ffe2b8", LOW ? 9 : 11, 18, .55, .9, 1.4); key.position.set(.4, H - .1, 1.6); key.target.position.set(0, 0, -8);
 key.castShadow = !LOW; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; key.shadow.radius = 5; corridor.add(key, key.target);
 
 // plants from the Blender file, cloned into the corridor
@@ -696,10 +695,7 @@ let composer = null, gtao = null;
 if (!LOW) {
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  gtao = new GTAOPass(scene, camera, innerWidth, innerHeight); gtao.output = GTAOPass.OUTPUT.Default;
-  gtao.updateGtaoMaterial({ radius: .35, distanceExponent: 1.5, thickness: 1, scale: 1.1, samples: 12 }); gtao.blendIntensity = .9;
-  composer.addPass(gtao);
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .22, .6, .9));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .18, .5, .92));
   composer.addPass(new OutputPass());
   composer.addPass(new ShaderPass({
     uniforms: { tDiffuse: { value: null }, t: { value: 0 } },
