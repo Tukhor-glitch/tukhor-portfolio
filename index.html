@@ -470,6 +470,7 @@ scene.environmentIntensity = 0.22;
 const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 74 : 58, innerWidth / innerHeight, 0.03, 80);
 
 /* ---------- canvas textures for art, screen, rug, sky ---------- */
+function glbTex(t) { t.flipY = false; return t; }
 function ctex(w, h, draw, srgb = true) { const t = tex(w, h, draw); if (!srgb) t.colorSpace = THREE.NoColorSpace; return t; }
 function posterTex(lines, bg, fg, sub) {
   return ctex(512, 700, (c, w, h) => {
@@ -567,9 +568,9 @@ roomModel.traverse(o => {
   }
   if (n === "SCREEN") { screenMesh = o; o.castShadow = false; }
   if (n === "SKY") { o.material = new THREE.MeshBasicMaterial({ map: skyTexture(), toneMapped: false, color: new THREE.Color(1.25, 1.2, 1.1) }); o.castShadow = false; o.receiveShadow = false; }
-  if (n === "POSTER_FF") o.material = new THREE.MeshStandardMaterial({ map: posterTex(["FUTURE", "FLOW"], "#d9b48a", "#2b2418", "Bangla AI course · futureflowacademy"), roughness: .55 });
-  if (n === "POSTER_TP") o.material = new THREE.MeshStandardMaterial({ map: posterTex(["TUKHOR", "PSYCH."], "#b6aabf", "#231e28", "everyday psychology, in Bangla"), roughness: .55 });
-  if (n === "CALENDAR") o.material = new THREE.MeshStandardMaterial({ map: calendarTex(), roughness: .8 });
+  if (n === "POSTER_FF") o.material = new THREE.MeshStandardMaterial({ map: glbTex(posterTex(["FUTURE", "FLOW"], "#d9b48a", "#2b2418", "Bangla AI course · futureflowacademy")), roughness: .55 });
+  if (n === "POSTER_TP") o.material = new THREE.MeshStandardMaterial({ map: glbTex(posterTex(["TUKHOR", "PSYCH."], "#b6aabf", "#231e28", "everyday psychology, in Bangla")), roughness: .55 });
+  if (n === "CALENDAR") o.material = new THREE.MeshStandardMaterial({ map: glbTex(calendarTex()), roughness: .8 });
   if (n === "RUG") o.material = new THREE.MeshStandardMaterial({ map: rugTexture(), roughness: 1 });
   if (o.name.startsWith("industrial_pipe_lamp_bulb")) { bulb = o; o.material = new THREE.MeshStandardMaterial({ color: "#fff2d6", emissive: "#ffcf86", emissiveIntensity: 3 }); o.castShadow = false; }
   if (/^(Fan_|Ceiling)/.test(o.name)) o.castShadow = false;
@@ -577,7 +578,7 @@ roomModel.traverse(o => {
 // light the chair leather & desk wood a touch warmer
 for (const k in M) if (k.startsWith("beige_wall_001")) M[k].color = new THREE.Color(1.42, 1.36, 1.24);
 if (screenMesh) {
-  const st = screenTexReal(); screenMesh.material = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
+  const st = glbTex(screenTexReal()); screenMesh.material = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
   // make sure UVs face the camera the right way round
   screenMesh.geometry.computeBoundingBox();
 }
