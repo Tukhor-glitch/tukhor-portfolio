@@ -575,7 +575,7 @@ roomModel.traverse(o => {
   if (/^(Fan_|Ceiling)/.test(o.name)) o.castShadow = false;
 });
 // light the chair leather & desk wood a touch warmer
-if (M["beige_wall_001"]) M["beige_wall_001"].color = new THREE.Color("#f4ead8");
+for (const k in M) if (k.startsWith("beige_wall_001")) M[k].color = new THREE.Color(1.42, 1.36, 1.24);
 if (screenMesh) {
   const st = screenTexReal(); screenMesh.material = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
   // make sure UVs face the camera the right way round
@@ -584,13 +584,14 @@ if (screenMesh) {
 
 /* ---------- corridor, built from the same real materials ---------- */
 const W = 3.0, H = 3.0, L = 15;
+const byPrefix = pre => M[Object.keys(M).find(k => k.startsWith(pre))];
 function tiled(mat, rx, ry) {
   const m = mat.clone();
   for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap"]) if (m[k]) { m[k] = m[k].clone(); m[k].wrapS = m[k].wrapT = THREE.RepeatWrapping; m[k].repeat.set(rx, ry); m[k].needsUpdate = true; }
   return m;
 }
 const stdM = (color, rough = .6, metal = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
-const oak = M["oak_wood_planks"] || stdM("#b78f62", .5), plaster = M["beige_wall_001"] || stdM("#efe4d1", .9);
+const oak = byPrefix("oak_wood_planks") || stdM("#b78f62", .5), plaster = byPrefix("beige_wall_001") || stdM("#efe4d1", .9);
 const olive = M["OlivePaint"] || stdM("#8e8f66", .55), cream = M["CreamTrim"] || stdM("#e9e0cc", .4), frameWood = M["FrameWood"] || stdM("#2a1d14", .45);
 const corridor = new THREE.Group(); scene.add(corridor);
 function add(geo, mat, x, y, z, rx = 0, ry = 0, parent = corridor) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
